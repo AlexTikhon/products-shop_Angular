@@ -1,18 +1,10 @@
-import {Injectable} from '@angular/core'
-import {BehaviorSubject} from 'rxjs'
+import { Injectable, signal } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class ModalService {
+  private readonly _isVisible = signal(false);
+  readonly isVisible = this._isVisible.asReadonly();
 
-  isVisible$ = new BehaviorSubject<boolean>(false)
-
-  open() {
-    this.isVisible$.next(true)
-  }
-
-  close() {
-    this.isVisible$.next(false)
-  }
+  open() { this._isVisible.set(true); }
+  close() { this._isVisible.set(false); }
 }

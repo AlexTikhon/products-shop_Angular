@@ -1,27 +1,24 @@
-<h1 class="font-bold mb-2 text-center text-lg">{{ title | titlecase }}</h1>
+<div class="mb-4">
+  <input
+    type="text"
+    placeholder="Search..."
+    [ngModel]="productsService.term()"
+    (ngModelChange)="onSearch($event)"
+  />
 
-<input
-  type="text"
-  class="mb-2 border py-2 px-4 w-full"
-  placeholder="Filter products..."
-  [(ngModel)]="term"
->
-
-<p *ngIf="loading" class="text-center text-lg">Loading...</p>
-
-<div *ngIf="productsService.products">
-  <app-product
-    *ngFor="let product of productsService.products | filterProducts:term; let i = index"
-    [product]="product"
-  ></app-product>
+  <button (click)="modalService.open()">Create product</button>
 </div>
 
+@if (productsService.loading()) {
+  <p>Loading...</p>
+} @else {
+  @for (product of productsService.filteredProducts(); track product.id) {
+    <app-product [product]="product"></app-product>
+  }
+}
 
-<app-modal *ngIf="modalService.isVisible$ | async" title="Create new Product">
-  <app-create-product></app-create-product>
-</app-modal>
-
-<button
-  class="rounded-full bg-red-700 text-white fixed right-5 bottom-5 py-2 px-4"
-  (click)="modalService.open()"
->+</button>
+@if (modalService.isVisible()) {
+  <app-modal title="Create new product">
+    <app-create-product></app-create-product>
+  </app-modal>
+}

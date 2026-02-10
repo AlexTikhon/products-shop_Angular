@@ -1,17 +1,15 @@
-import {Injectable} from '@angular/core'
-import {Subject} from 'rxjs'
+import { Injectable, signal } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class ErrorService {
-  error$ = new Subject<string>()
+  private readonly _error = signal('');
+  readonly error = this._error.asReadonly();
 
   handle(message: string) {
-    this.error$.next(message)
+    this._error.set(message);
   }
 
   clear() {
-    this.error$.next('')
+    this._error.set('');
   }
 }
