@@ -1,15 +1,16 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ErrorService {
-  private readonly _error = signal('');
-  readonly error = this._error.asReadonly();
+  private errorSubject = new Subject<string>();
+  error$ = this.errorSubject.asObservable();
 
   handle(message: string) {
-    this._error.set(message);
+    this.errorSubject.next(message);
   }
 
   clear() {
-    this._error.set('');
+    this.errorSubject.next('');
   }
 }
